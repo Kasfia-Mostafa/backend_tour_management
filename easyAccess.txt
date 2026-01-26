@@ -1,0 +1,2 @@
+git checkout -b development
+git checkout project-setup
