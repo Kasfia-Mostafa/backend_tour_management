@@ -32,9 +32,6 @@ process.on("unhandledRejection", (reason: Error) => {
   }
 });
 
-// To test unhandled rejection, you can uncomment the following line:
-// Promise.reject(new Error("Simulated unhandled rejection"));
-
 process.on("uncaughtException", (reason: Error) => {
   console.error("Uncaught Rejection At", reason.stack || reason);
   if (server) {
@@ -46,9 +43,6 @@ process.on("uncaughtException", (reason: Error) => {
   }
 });
 
-// To test uncaught exception, you can uncomment the following line:
-// throw new Error("Simulated uncaught exception");
-
 process.on("SIGTERM", () => {
   console.error("SIGTERM signal received");
   if (server) {
@@ -58,4 +52,28 @@ process.on("SIGTERM", () => {
   } else {
     process.exit(1);
   }
+});
+
+process.on("unhandledRejection", (err) => {
+  console.log("Unhandled Rejecttion detected... Server shutting down..", err);
+
+  if (server) {
+    server.close(() => {
+      process.exit(1);
+    });
+  }
+
+  process.exit(1);
+});
+
+process.on("uncaughtException", (err) => {
+  console.log("Uncaught Exception detected... Server shutting down..", err);
+
+  if (server) {
+    server.close(() => {
+      process.exit(1);
+    });
+  }
+
+  process.exit(1);
 });
