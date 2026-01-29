@@ -3,6 +3,7 @@ import { Server } from "http";
 import mongoose from "mongoose";
 import app from "./app";
 import { envVars } from "./app/config/env";
+import { seedSuperAdmin } from "./app/utils/seedSuperAdmin";
 
 let server: Server;
 
@@ -19,8 +20,15 @@ const startServer = async () => {
   }
 };
 
-startServer();
 
+// Start the server and seed super admin
+(async () => {
+  await startServer();
+  await seedSuperAdmin();
+})();
+
+
+// Global error handlers
 process.on("unhandledRejection", (reason: Error) => {
   console.error("Unhandled Rejection At", reason.stack || reason);
   if (server) {
